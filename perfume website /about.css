@@ -1,0 +1,58 @@
+/* About page (loads after style.css) */
+h2 span, .signature, .note span { font-family: "Great Vibes", cursive; }
+h2 span { font-size: 1.15em; }
+.label { display: flex; align-items: center; gap: 16px; text-transform: uppercase; letter-spacing: 3px; font-size: 13px; margin-bottom: 10px; }
+.label::after { content: ""; width: 100px; height: 1px; background: #8a6d55; }
+
+.about_hero { background: #efdfcf url("about-bg.jpg") right center / cover no-repeat; }
+.about_intro { display: grid; grid-template-columns: 1.15fr 1fr .8fr; gap: 2%; align-items: end; padding: 0 4% 0 8%; }
+.about_intro > div:first-child { align-self: center; padding-bottom: 40px; }
+.about_intro h2 { font-size: clamp(52px, 7vw, 104px); line-height: 1.1; white-space: nowrap; }
+.about_intro p:not(.label) { font-size: 18px; line-height: 1.5; max-width: 370px; margin-bottom: 22px; }
+.about_intro .lead.lead { font-size: 22px; }
+.portrait { position: relative; }
+.portrait img { display: block; width: 100%; aspect-ratio: 3 / 4.6; object-fit: cover; border-radius: 999px 999px 0 0; }
+.about_intro .portrait .note { position: absolute; left: -60px; bottom: 16px; width: 135px; margin: 0; padding: 12px; text-align: center; background: #f3e6d8; border: 1px solid #c9a87f; border-radius: 60px 60px 10px 10px; }
+.note span { display: block; font-size: 42px; }
+.bottle { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; margin-bottom: 45px; border: 3px solid #f6ead9; }
+
+.beginning { display: grid; grid-template-columns: 1fr 1.5fr; gap: 4%; align-items: center; padding: 30px 3% 30px 8%; }
+.beginning h2, .philosophy h2 { font-size: clamp(30px, 3vw, 46px); margin-bottom: 10px; }
+.beginning p:not(.label) { font-size: 17px; line-height: 1.5; margin-bottom: 16px; }
+.beginning img { width: 100%; border-radius: 16px; }
+.beginning .signature.signature { font-size: 40px; margin: 0; }
+.beginning .role.role { font-size: 12px; text-transform: uppercase; letter-spacing: 2px; }
+
+.ingredients { text-align: center; padding: 22px 7% 28px; background: #eee0d2; }
+.ingredients > h2 { font-size: clamp(30px, 3.4vw, 48px); margin-bottom: 14px; }
+.ingredient_grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.ingredient_grid img { width: min(100%, 190px); aspect-ratio: 1; object-fit: cover; border-radius: 50%; border: 2px solid #c9a87f; }
+.ingredient_grid h3 { font-size: 22px; font-weight: 500; }
+
+.philosophy { padding: 22px 8%; background: #e6d0bb url("philosophy-bg.jpg") center / cover no-repeat; }
+.philosophy_top { display: grid; grid-template-columns: 1fr 1.6fr; gap: 5%; align-items: center; padding-bottom: 16px; border-bottom: 1px solid #bda58f; }
+.stats, .values { display: grid; grid-template-columns: repeat(4, 1fr); text-align: center; }
+.stats div + div, .values div + div { border-left: 1px solid #bda58f; }
+.stats strong { font-size: clamp(30px, 3.6vw, 50px); font-weight: 400; }
+.values { padding-top: 12px; }
+.values svg { width: 30px; height: 30px; color: #8a6235; }
+.values h3 { font-size: 18px; font-weight: 500; }
+
+.promise { padding: 28px 8%; background: #24150d url("promise-bg.jpg") right center / cover no-repeat; color: #f3e8df; }
+.promise h2 { font-size: clamp(30px, 3.4vw, 50px); margin-bottom: 8px; }
+.promise p:not(.label) { font-size: 18px; margin-bottom: 18px; }
+.promise a { display: inline-block; color: inherit; text-decoration: none; border: 1px solid #c99c66; border-radius: 30px; padding: 9px 24px; }
+
+@media (max-width: 768px) {
+  .about_intro, .beginning, .philosophy_top { grid-template-columns: 1fr; gap: 24px; }
+  .about_intro { padding: 10px 8% 30px; }
+  .portrait { max-width: 320px; width: 100%; margin: auto; }
+  .about_intro .portrait .note { left: -12px; }
+  .bottle { max-width: 320px; margin: auto; }
+  .ingredient_grid, .values { grid-template-columns: 1fr 1fr; }
+  .values { row-gap: 18px; }
+  .values div + div { border: 0; }
+  .stats strong { display: block; }
+  .stats { font-size: 14px; }
+  .promise { background-image: linear-gradient(#24150dcc, #24150dcc), url("promise-bg.jpg"); }
+}

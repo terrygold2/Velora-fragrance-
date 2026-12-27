@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Journal | Velora Fragrances</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Great+Vibes&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="journal.css">
+  <link rel="stylesheet" href="store.css">
+</head>
+<body>
+
+  <header class="header">
+    <h1 class="logo"><b>W</b>Velora <span>Fragrances</span></h1>
+    <nav class="nav"><a href="index.html">Home</a><a href="shop.html">Shop</a><a href="about.html">About</a><a href="journal.html" class="active">Journal</a><a href="contact.html">Contact</a></nav>
+    <div class="nav_icon">
+      <button type="button" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg></button>
+      <button type="button" aria-label="Account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg></button>
+      <button type="button" aria-label="Cart"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6zM9 8V6a3 3 0 016 0v2"/></svg><small>1</small></button>
+    </div>
+  </header>
+
+  <section class="journal_hero">
+    <p class="label">Stories · Inspiration · Rituals</p>
+    <h2>The Velora<br><span>Journal</span></h2>
+    <p>Insights, rituals and stories from the world of fine fragrance — crafted to inspire your everyday elegance.</p>
+    <img class="hero-arch" src="bottle.jpg" alt="Velora perfume bottle with cream roses">
+  </section>
+
+  <main class="articles">
+    <div class="filters"><button type="button" aria-pressed="true">All</button><button type="button" aria-pressed="false">Fragrance Notes</button><button type="button" aria-pressed="false">Rituals</button><button type="button" aria-pressed="false">Lifestyle</button><button type="button" aria-pressed="false">Behind the Scenes</button></div>
+    <div class="cards">
+      <article data-cat="Fragrance Notes">
+        <img class="cover" src="blog1.jpg" alt="The Art of Layering Scents">
+        <div>
+          <p class="tag">Fragrance Notes</p>
+          <h3>The Art of Layering Scents</h3>
+          <p>Discover how to blend notes and create a fragrance that is uniquely, beautifully yours.</p>
+          <div class="author"><img src="author1.jpg" alt="Amara Lee"><p>By Amara Lee<br><small>May 12, 2025 · 3 min read</small></p><a href="#" aria-label="Read The Art of Layering Scents">→</a></div>
+        </div>
+      </article>
+      <article data-cat="Rituals">
+        <img class="cover" src="blog2.jpg" alt="Morning Rituals: Finding Your Signature Scent">
+        <div>
+          <p class="tag">Rituals</p>
+          <h3>Morning Rituals: Finding Your Signature Scent</h3>
+          <p>From first light to final touch, how fragrance becomes part of your daily ritual of confidence.</p>
+          <div class="author"><img src="author2.jpg" alt="Sofia Khan"><p>By Sofia Khan<br><small>May 5, 2025 · 4 min read</small></p><a href="#" aria-label="Read Morning Rituals: Finding Your Signature Scent">→</a></div>
+        </div>
+      </article>
+      <article data-cat="Behind the Scenes">
+        <img class="cover" src="blog3.jpg" alt="Inside the Making of Amber Grace">
+        <div>
+          <p class="tag">Behind the Scenes</p>
+          <h3>Inside the Making of Amber Grace</h3>
+          <p>Step behind the scenes and explore the rare ingredients and craftsmanship behind our icon.</p>
+          <div class="author"><img src="author3.jpg" alt="Elena Ross"><p>By Elena Ross<br><small>April 28, 2025 · 5 min read</small></p><a href="#" aria-label="Read Inside the Making of Amber Grace">→</a></div>
+        </div>
+      </article>
+      <article data-cat="Lifestyle">
+        <img class="cover" src="blog4.jpg" alt="A Scent for Every Occasion">
+        <div>
+          <p class="tag">Lifestyle</p>
+          <h3>A Scent for Every Occasion</h3>
+          <p>From busy workdays to evenings out, find the fragrance that suits each moment of your life.</p>
+          <div class="author"><img src="author4.jpg" alt="Maya Cole"><p>By Maya Cole<br><small>April 20, 2025 · 4 min read</small></p><a href="#" aria-label="Read A Scent for Every Occasion">→</a></div>
+        </div>
+      </article>
+    </div>
+    <p id="empty" hidden>No articles here yet.</p>
+    <a class="outline" href="#">View All Articles →</a>
+  </main>
+
+  <section class="join">
+    <p class="label">Join the Conversation</p>
+    <h2>Fragrance is a feeling,<br><span>before it is a scent.</span></h2>
+    <p>Explore more stories, tips and inspiration in our journal.</p>
+    <a class="outline" href="#">Explore Journal →</a>
+  </section>
+
+  <footer>
+    <div class="footer_top">
+      <p class="logo"><b>W</b>Velora <span>Fragrances</span></p>
+      <form onsubmit="event.preventDefault()">
+        <label for="email">Subscribe to our newsletter</label>
+        <p>Get exclusive offers and fragrance tips.</p>
+        <div><input id="email" type="email" placeholder="Your Email Address" required><button>Subscribe</button></div>
+      </form>
+      <div class="social">
+        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.1"/></svg></a>
+        <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M13 21v-9q0-3 3-3M10 13h5"/></svg></a>
+        <a href="#" aria-label="Pinterest"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 21l3-11M10 15q7 2 7-4c-1-6-11-5-10 2"/></svg></a>
+        <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z"/></svg></a>
+      </div>
+    </div>
+    <div class="footer_bottom">
+      <nav><a href="index.html">Home</a><a href="shop.html">Shop</a><a href="about.html">About</a><a href="journal.html">Journal</a><a href="contact.html">Contact</a></nav>
+      <p class="copy">© 2026 Velora Fragrances. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    const buttons = document.querySelectorAll(".filters button");
+    const cards = document.querySelectorAll(".cards article");
+    buttons.forEach(button => button.onclick = () => {
+      buttons.forEach(b => b.setAttribute("aria-pressed", b === button));
+      const choice = button.textContent;
+      let count = 0;
+      cards.forEach(card => {
+        card.hidden = choice !== "All" && card.dataset.cat !== choice;
+        if (!card.hidden) count++;
+      });
+      document.getElementById("empty").hidden = count > 0;
+    });
+  </script>
+  <script src="store.js"></script>
+</body>
+</html>

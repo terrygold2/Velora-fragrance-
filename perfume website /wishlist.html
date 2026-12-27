@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Wishlist | Velora Fragrances</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Great+Vibes&display=swap" rel="stylesheet">
+  <style>
+    /* Everything is sized in em, so the page grows with the screen width */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { background: #2b1b12; }
+    body { display: flex; flex-direction: column; min-height: 100vh; font-family: "Cormorant Garamond", Georgia, serif; font-size: max(16px, 1.45vw); background: #fbf3ed; color: #2b1b12; }
+    svg { width: 1.3em; height: 1.3em; flex: none; fill: none; stroke: currentColor; stroke-width: 1.4; }
+    button, input { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+    h2 { font-weight: 400; }
+
+    /* Header */
+    .header.header { position: fixed; top: 0; left: 0; right: 0; z-index: 20; display: flex; justify-content: space-between; align-items: center; padding: .9em 5%; background: #f8eee6; border-bottom: 1px solid #ead9c9; }
+    .logo { font-size: 1.9em; font-weight: 500; line-height: 1; text-align: center; text-transform: uppercase; letter-spacing: .06em; }
+    .logo b { display: block; font-size: 1.3em; font-weight: 400; }
+    .logo span { display: block; font-size: .32em; letter-spacing: .5em; margin-top: .4em; }
+    .nav { display: flex; gap: 2.2em; font-size: 1.1em; }
+    .nav_icon { display: flex; gap: 1.5em; }
+    .nav_icon button { position: relative; background: none; border: 0; }
+    .nav_icon small { position: absolute; top: -.8em; right: -.9em; width: 1.6em; line-height: 1.6em; border-radius: 50%; background: #b98b55; color: #fff; font-size: .65em; }
+
+    /* Title area (takes any spare height) */
+    .page_hero { flex: 1 0 auto; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 3.5em 5% 2em; background: #f5e9de url("wishlist-bg.jpg") center / cover no-repeat; }
+    .small_title { display: flex; align-items: center; gap: 1.2em; text-transform: uppercase; letter-spacing: .25em; }
+    .small_title::before, .small_title::after { content: ""; width: 6em; height: 1px; background: #c99c66; }
+    .page_hero h2 { font-size: 6.6em; line-height: 1.25; }
+    .page_hero h2 span { font-family: "Great Vibes", cursive; }
+    .page_hero h2 + p { font-size: 1.25em; line-height: 1.6; }
+
+    /* Saved perfumes */
+    .wish_main { text-align: center; padding: 0 3% 2.5em; }
+    #saved { display: inline-block; margin-bottom: 2.5em; padding: .6em 1.4em; border: 1px solid #e3d2c0; border-radius: 3em; }
+    #wishgrid { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.2em; margin-bottom: 4em; }
+    #wishgrid .product { position: relative; width: 20.5em; max-width: 100%; padding: 1em; background: #fbf4ee; border: 1px solid #eadccd; border-radius: 1.2em; box-shadow: 0 .5em 1.5em #5a3a1f14; }
+    .product img { display: block; width: 100%; aspect-ratio: .85; object-fit: cover; border-radius: 999px 999px .5em .5em; }
+    .product h3 { font-size: 1.9em; font-weight: 500; margin-top: .6em; }
+    .product small { color: #7d6a5a; }
+    .product .price { font-size: 1.7em; margin: .5em 0; }
+    .heart { position: absolute; top: .9em; right: .9em; width: 2.6em; height: 2.6em; border: 0; border-radius: 50%; background: #fdf8f3; color: #a8733f; box-shadow: 0 .2em .8em #5a3a1f22; }
+    .big, .line_btn { display: block; width: 100%; padding: .8em; border-radius: 3em; font-size: 1.1em; }
+    .big { background: #2b1b12; color: #fff; border: 1px solid #2b1b12; margin-bottom: .8em; }
+    .line_btn { background: none; border: 1px solid #cdb9a6; }
+    .wish_main > p a { font-size: 1.3em; border-bottom: 1px solid #c99c66; padding-bottom: .2em; }
+    #share, #moveAll { background: none; border: 0; margin: 1.5em .8em 0; }
+
+    /* Benefits */
+    .perks { display: grid; grid-template-columns: repeat(4, 1fr); padding: 1.8em 3%; background: #f6ebe1; text-align: center; }
+    .perks div { display: flex; flex-direction: column; align-items: center; gap: .7em; }
+    .perks div + div { border-left: 1px solid #ddc9b4; }
+    .perks svg { width: 3em; height: 3em; }
+
+    /* Footer */
+    footer { margin-top: auto; padding: 1.8em 5% 1.2em; background: #2b1b12; color: #d9c0a3; }
+    .footer_top { display: flex; justify-content: space-between; align-items: center; gap: 2em; padding-bottom: 1.5em; border-bottom: 1px solid #6b5340; }
+    footer form { flex: 1; max-width: 32em; padding-left: 2.5em; border-left: 1px solid #6b5340; }
+    footer label { font-size: 1.2em; }
+    footer form div { display: flex; gap: .5em; margin-top: .6em; }
+    footer input { flex: 1; min-width: 0; padding: .6em 1em; background: none; border: 1px solid #8a6d55; border-radius: 3em; }
+    footer form button { padding: .6em 1.6em; background: #c99c66; color: #2b1b12; border: 0; border-radius: 3em; }
+    .social { display: flex; gap: 1.2em; }
+    .footer_bottom { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4em; padding-top: 1em; }
+    .footer_bottom nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.8em; }
+
+    /* Account pop-up */
+    .panel { margin: 0 0 0 auto; height: 100%; max-height: 100%; width: min(23em, 100%); padding: 1.8em; border: 0; background: #f8efe7; font-size: 1em; }
+    .panel::backdrop { background: #2b1b1299; }
+    .panel p { margin: .8em 0; }
+    .panel button { padding: .5em 1em; border: 0; border-radius: 3em; background: #e6d3c2; }
+    .panel .close { float: right; }
+
+    @media (max-width: 768px) {
+      body { font-size: 16px; }
+      .nav { display: none; }
+      .logo { font-size: 1.4em; }
+      .page_hero h2 { font-size: 3.6em; }
+      .small_title::before, .small_title::after { width: 2em; }
+      .perks { grid-template-columns: 1fr 1fr; row-gap: 1.5em; }
+      .perks div + div { border: 0; }
+      .footer_top { flex-direction: column; text-align: center; }
+      footer form { flex: none; width: 100%; padding: 0; border: 0; }
+      .footer_bottom { justify-content: center; text-align: center; gap: 1em; }
+    }
+  </style>
+</head>
+<body class="wish_page">
+    <header class="header">
+      <h1 class="logo"><b>W</b>Velora <span>Fragrances</span></h1>
+      <nav class="nav"><a href="index.html">Home</a><a href="shop.html">Shop</a><a href="about.html">About</a><a href="journal.html">Journal</a><a href="contact.html">Contact</a></nav>
+      <div class="nav_icon">
+        <button type="button" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg></button>
+        <button type="button" aria-label="Account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg></button>
+        <button type="button" aria-label="Cart"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6zM9 8V6a3 3 0 016 0v2"/></svg><small>3</small></button>
+      </div>
+    </header>
+  <section class="page_hero"><p class="small_title">Your saved beauties</p><h2>My <span>Wishlist</span></h2><p>Keep your favourite fragrances close,<br>for whenever you’re ready to make them yours.</p></section>
+  <main class="wish_main"><p id="saved"></p><div id="wishgrid"></div><p><a href="shop.html">← Continue Shopping</a></p>
+    <p><button id="share">Share Wishlist</button> <button id="moveAll">♡ Move All to Bag</button></p><p class="msg" id="note" role="status"></p></main>
+  <section class="perks">
+    <div><svg viewBox="0 0 24 24"><path d="M6 4h12l4 5-10 12L2 9zM2 9h20"/></svg><p>Premium Quality<br>Guaranteed</p></div>
+    <div><svg viewBox="0 0 24 24"><path d="M4 11h16v10H4zM3 7h18v4H3zM12 7v14M12 7C7 7 7 2 12 7c5-5 5 0 0 0"/></svg><p>Elegant Packaging</p></div>
+    <div><svg viewBox="0 0 24 24"><path d="M2 6h12v11H2zM14 10h4l4 4v3h-8M6 20a2 2 0 100-4 2 2 0 000 4M18 20a2 2 0 100-4 2 2 0 000 4"/></svg><p>Free Shipping<br>Worldwide</p></div>
+    <div><svg viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0116 0v2M4 13h3v6H4zM17 13h3v6h-3zM18 19q-1 3-6 3"/></svg><p>24/7 Customer Support</p></div>
+  </section>
+  <footer>
+    <div class="footer_top">
+      <p class="logo"><b>W</b>Velora <span>Fragrances</span></p>
+      <form onsubmit="event.preventDefault()">
+        <label for="email">Subscribe to our newsletter</label>
+        <p>Get exclusive offers and fragrance tips.</p>
+        <div><input id="email" type="email" placeholder="Your Email Address" required><button>Subscribe</button></div>
+      </form>
+      <div class="social">
+        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.1"/></svg></a>
+        <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M13 21v-9q0-3 3-3M10 13h5"/></svg></a>
+        <a href="#" aria-label="Pinterest"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 21l3-11M10 15q7 2 7-4c-1-6-11-5-10 2"/></svg></a>
+        <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z"/></svg></a>
+      </div>
+    </div>
+    <div class="footer_bottom">
+      <nav><a href="index.html">Home</a><a href="shop.html">Shop</a><a href="about.html">About</a><a href="journal.html">Journal</a><a href="contact.html">Contact</a></nav>
+      <p class="copy">© 2026 Velora Fragrances. All rights reserved.</p>
+    </div>
+  </footer>
+  <script src="store.js"></script>
+  <script src="wishlist.js"></script>
+</body>
+</html>

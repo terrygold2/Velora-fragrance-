@@ -1,0 +1,606 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Account | Velora Fragrances</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="store.css">
+
+  <style>
+    [hidden] { display: none !important; }
+
+    body {
+      margin: 0;
+      background: linear-gradient(120deg, #f8eee5, #efdccb);
+      color: #2b1a10;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 19px;
+    }
+
+    button, input {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    .crumb {
+      padding: 20px 4% 0;
+      font-size: 17px;
+    }
+
+    .crumb a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .account {
+      display: grid;
+      grid-template-columns: 320px minmax(0, 1fr);
+      gap: 30px;
+      padding: 16px 4% 24px;
+      min-height: 650px;
+    }
+
+    .side, .panel {
+      background: #fbf2eaf2;
+      border: 1px solid #e3c7a8;
+      border-radius: 18px;
+      overflow: hidden;
+    }
+
+    .side {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 650px;
+      background:
+        linear-gradient(to bottom, rgba(251,242,234,.96) 55%, rgba(251,242,234,.1)),
+        url("images/account-sidebar.jpg") center bottom / cover no-repeat;
+    }
+
+    .avatar {
+      display: grid;
+      place-items: center;
+      width: 145px;
+      height: 145px;
+      border-radius: 50%;
+      border: 3px solid #d3ab7c;
+      background: #ecd8c4 center / cover no-repeat;
+      font-size: 55px;
+      flex-shrink: 0;
+    }
+
+    .side .avatar {
+      margin-top: 18px;
+    }
+
+    .side h3 {
+      margin: 12px 0 0;
+      font-size: 26px;
+      font-weight: 500;
+    }
+
+    #sideemail {
+      font-size: 15px;
+      margin-top: 2px;
+    }
+
+    .pill {
+      border: 1px solid #d3ab7c;
+      border-radius: 30px;
+      padding: 6px 18px;
+      background: transparent;
+      font-size: 17px;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    .menu {
+      align-self: stretch;
+      padding: 14px 16px;
+      margin-top: 16px;
+      border-top: 1px solid #e7d7c7;
+    }
+
+    .menu button {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      text-align: left;
+      padding: 10px 16px;
+      border: 0;
+      border-radius: 10px;
+      background: transparent;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .menu button:hover,
+    .menu button.on {
+      background: #e9cfab;
+    }
+
+    .menu button span {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .menu svg {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.5;
+    }
+
+    .panel {
+      padding: 28px 40px;
+      background:
+        linear-gradient(90deg, rgba(251,242,234,.98) 0%, rgba(251,242,234,.96) 65%, rgba(251,242,234,.4) 100%),
+        url("images/account-perfume.jpg") right center / cover no-repeat;
+      min-width: 0;
+    }
+
+    .eyebrow {
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+      letter-spacing: 4px;
+      margin: 0 0 3px;
+    }
+
+    .panel h1 {
+      font-size: 48px;
+      font-weight: 400;
+      margin: 0;
+      line-height: 1.2;
+    }
+
+    .heading-line {
+      height: 1px;
+      width: 380px;
+      max-width: 100%;
+      background: #d8c2a9;
+      margin: 8px 0 18px;
+    }
+
+    .welcome {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+      padding-bottom: 15px;
+      border-bottom: 1px solid #e4d5c5;
+      max-width: 740px;
+    }
+
+    .welcome .avatar {
+      width: 110px;
+      height: 110px;
+      font-size: 40px;
+    }
+
+    .welcome h2 {
+      font-size: 30px;
+      font-weight: 500;
+      margin: 0;
+    }
+
+    .welcome p {
+      margin: 2px 0;
+      font-size: 17px;
+    }
+
+    .member {
+      margin-left: auto;
+      align-self: flex-end;
+      white-space: nowrap;
+      background: #f2e5d5;
+      border-radius: 30px;
+      padding: 7px 13px;
+      font-size: 15px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px 22px;
+      max-width: 740px;
+      margin-top: 12px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .field label {
+      font-size: 17px;
+    }
+
+    .field input {
+      width: 100%;
+      box-sizing: border-box;
+      height: 42px;
+      border: 1px solid #d9c9b8;
+      border-radius: 10px;
+      background: rgba(255,255,255,.5);
+      padding: 8px 12px;
+      font-size: 17px;
+      outline: none;
+    }
+
+    .field input:focus {
+      border-color: #9c7956;
+    }
+
+    .password-heading {
+      margin: 18px 0 0;
+      font-size: 26px;
+      font-weight: 500;
+    }
+
+    .password-note {
+      font-size: 15px;
+      margin: 0 0 12px;
+    }
+
+    .password-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px 20px;
+      max-width: 740px;
+    }
+
+    .password-field {
+      position: relative;
+    }
+
+    .password-field input {
+      padding-right: 42px;
+    }
+
+    .eye {
+      position: absolute;
+      right: 10px;
+      bottom: 7px;
+      border: 0;
+      background: none;
+      cursor: pointer;
+      font-size: 17px;
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 35px;
+      margin-top: 23px;
+    }
+
+    .save-btn {
+      border: 0;
+      border-radius: 35px;
+      background: #301b0f;
+      color: #fff4e8;
+      padding: 12px 45px;
+      font-size: 19px;
+      cursor: pointer;
+      transition: .3s;
+    }
+
+    .save-btn:hover {
+      background: #65452d;
+    }
+
+    .cancel {
+      background: none;
+      border: 0;
+      text-decoration: underline;
+      font-size: 17px;
+      cursor: pointer;
+    }
+
+    .status {
+      font-size: 16px;
+      margin-top: 10px;
+    }
+
+    .panel-content {
+      max-width: 740px;
+    }
+
+    .simple-list {
+      margin-top: 25px;
+    }
+
+    .simple-list p,
+    .simple-list li {
+      padding: 12px;
+      border-bottom: 1px solid #e4d5c5;
+    }
+
+    .simple-list button {
+      background: #301b0f;
+      color: white;
+      border: 0;
+      border-radius: 20px;
+      padding: 8px 18px;
+      cursor: pointer;
+    }
+
+    @media(max-width: 900px) {
+      .account {
+        grid-template-columns: 240px minmax(0, 1fr);
+        gap: 15px;
+        padding-left: 3%;
+        padding-right: 3%;
+      }
+
+      .panel {
+        padding: 25px;
+      }
+
+      .password-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .member {
+        display: none;
+      }
+    }
+
+    @media(max-width: 650px) {
+      .account {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .side {
+        min-height: auto;
+        padding-bottom: 10px;
+      }
+
+      .side .avatar {
+        width: 100px;
+        height: 100px;
+      }
+
+      .menu {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .panel {
+        padding: 22px 17px;
+      }
+
+      .panel h1 {
+        font-size: 36px;
+      }
+
+      .welcome {
+        gap: 12px;
+      }
+
+      .welcome .avatar {
+        width: 75px;
+        height: 75px;
+      }
+
+      .welcome h2 {
+        font-size: 23px;
+      }
+
+      .welcome p {
+        font-size: 14px;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .actions {
+        gap: 18px;
+      }
+
+      .save-btn {
+        padding: 11px 25px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Keep your existing store header here -->
+
+  <div class="crumb">
+    <a href="index.html">Home</a> &nbsp; / &nbsp; My Account
+  </div>
+
+  <main class="account">
+
+    <aside class="side">
+
+      <div class="avatar" id="sideavatar"></div>
+
+      <h3 class="fullname"></h3>
+      <span id="sideemail"></span>
+
+      <button class="pill" id="editphoto">Edit Photo</button>
+      <input type="file" id="photo" accept="image/*" hidden>
+
+      <nav class="menu">
+
+        <button class="on" data-view="account">
+          <span>
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3-7 8-7s8 3 8 7"/></svg>
+            My Account
+          </span>
+          ›
+        </button>
+
+        <button data-view="orders">
+          <span>
+            <svg viewBox="0 0 24 24"><path d="M5 8h14l1 13H4L5 8z"/><path d="M9 8V5a3 3 0 0 1 6 0v3"/></svg>
+            Orders
+          </span>
+        </button>
+
+        <button data-view="wishlist">
+          <span>
+            <svg viewBox="0 0 24 24"><path d="M20 8c0 5-8 11-8 11S4 13 4 8a4 4 0 0 1 8-1 4 4 0 0 1 8 1z"/></svg>
+            Wishlist
+          </span>
+          <span id="wishcount">0</span>
+        </button>
+
+        <button data-view="addresses">
+          <span>
+            <svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            Addresses
+          </span>
+        </button>
+
+        <button id="out">
+          <span>
+            <svg viewBox="0 0 24 24"><path d="M10 17l5-5-5-5"/><path d="M15 12H3"/><path d="M12 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7"/></svg>
+            Logout
+          </span>
+        </button>
+
+      </nav>
+    </aside>
+
+    <section class="panel">
+
+      <!-- ACCOUNT DETAILS -->
+      <div data-panel="account" class="panel-content">
+
+        <p class="eyebrow">MY ACCOUNT</p>
+        <h1>Account Details</h1>
+        <div class="heading-line"></div>
+
+        <div class="welcome">
+          <div class="avatar"></div>
+          <div>
+            <h2 id="hello">Welcome back</h2>
+            <p>Manage your personal information,<br> password and preferences.</p>
+          </div>
+          <span class="member">♛ <span id="since"></span></span>
+        </div>
+
+        <form id="details">
+
+          <div class="form-grid">
+
+            <div class="field">
+              <label for="fullname">Full Name</label>
+              <input id="fullname" type="text" required>
+            </div>
+
+            <div class="field">
+              <label for="email">Email Address</label>
+              <input id="email" type="email" readonly>
+            </div>
+
+            <div class="field">
+              <label for="phone">Phone Number</label>
+              <input id="phone" type="tel">
+            </div>
+
+            <div class="field">
+              <label for="dob">Date of Birth</label>
+              <input id="dob" type="date">
+            </div>
+
+          </div>
+
+          <h2 class="password-heading">Change Password</h2>
+          <p class="password-note">Leave blank if you do not want to change your password.</p>
+
+          <div class="password-grid">
+
+            <div class="field password-field">
+              <label for="pw">Current Password</label>
+              <input id="pw" type="password" autocomplete="current-password">
+              <button type="button" class="eye" data-for="pw">◉</button>
+            </div>
+
+            <div class="field password-field">
+              <label for="newpass">New Password</label>
+              <input id="newpass" type="password" autocomplete="new-password">
+              <button type="button" class="eye" data-for="newpass">◉</button>
+            </div>
+
+            <div class="field password-field">
+              <label for="confirmpass">Confirm New Password</label>
+              <input id="confirmpass" type="password" autocomplete="new-password">
+              <button type="button" class="eye" data-for="confirmpass">◉</button>
+            </div>
+
+          </div>
+
+          <div class="actions">
+            <button class="save-btn" type="submit">Save Changes ✓</button>
+            <button class="cancel" type="button">Cancel</button>
+          </div>
+
+          <p class="status" id="saved" role="status"></p>
+
+        </form>
+      </div>
+
+      <!-- ORDERS -->
+      <div data-panel="orders" class="panel-content" hidden>
+        <p class="eyebrow">MY ACCOUNT</p>
+        <h1>My Orders</h1>
+        <div class="heading-line"></div>
+        <div id="orderlist" class="simple-list"></div>
+      </div>
+
+      <!-- WISHLIST -->
+      <div data-panel="wishlist" class="panel-content" hidden>
+        <p class="eyebrow">MY ACCOUNT</p>
+        <h1>My Wishlist</h1>
+        <div class="heading-line"></div>
+        <div id="wishlist-content" class="simple-list">
+          Your saved fragrances will appear here.
+        </div>
+      </div>
+
+      <!-- ADDRESSES -->
+      <div data-panel="addresses" class="panel-content" hidden>
+        <p class="eyebrow">MY ACCOUNT</p>
+        <h1>My Addresses</h1>
+        <div class="heading-line"></div>
+
+        <form id="addressform">
+          <div class="field">
+            <label for="address">Delivery Address</label>
+            <input id="address" type="text" placeholder="Enter your delivery address">
+          </div>
+
+          <div class="actions">
+            <button class="save-btn" type="submit">Save Address</button>
+          </div>
+
+          <p class="status" id="addressed" role="status"></p>
+        </form>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- Keep your existing store footer here -->
+
+  <script src="store.js"></script>
+  <script src="account.js"></script>
+
+</body>
+</html>

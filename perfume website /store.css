@@ -1,0 +1,10 @@
+.product { position: relative; text-align: center; }
+.heart.heart { position: absolute; top: 14px; right: 8px; padding: 2px 10px; font-size: 20px; }
+.panel { margin: 0 0 0 auto; height: 100%; max-height: 100%; width: min(380px, 100%); padding: 28px; border: 0; background: #f8efe7; color: #2b2118; }
+.panel::backdrop { background: #2b1b1299; }
+.panel input { display: block; width: 100%; box-sizing: border-box; margin-bottom: 12px; padding: 11px; font: inherit; border: 1px solid #cdb9a6; border-radius: 8px; }
+.panel button { background: #e6d3c2; border: 0; border-radius: 30px; padding: 7px 14px; margin: 6px 0; }
+.panel .main { width: 100%; background: #2b2118; color: #fff; padding: 11px; }
+.panel .close { float: right; }
+.line { display: flex; align-items: center; gap: 8px; margin: 12px 0; }
+.line span { flex: 1; }

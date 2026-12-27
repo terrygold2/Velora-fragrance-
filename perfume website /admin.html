@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin | Velora Fragrances</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; font-family: "Cormorant Garamond", serif; font-size: 18px; background: #fbf2ea; color: #2b1a10; }
+h1, h2 { font-weight: 500; margin: 0; }
+input, button { font: inherit; color: inherit; }
+button { cursor: pointer; }
+.logo { text-align: center; font-size: 34px; letter-spacing: 4px; line-height: 1; text-transform: uppercase; }
+.logo b { display: block; font-weight: 500; font-size: 48px; }
+.logo small { display: block; font-size: 11px; letter-spacing: 6px; }
+.dark { background: #2f1d12; color: #e3bc8c; }
+.gold { border: 0; border-radius: 30px; background: #c99c66; padding: 10px 22px; }
+
+#gate { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; padding: 30px 16px; background: #ecd9c6 url("admin-bg.jpg") center / cover no-repeat; }
+#login { width: 100%; max-width: 540px; overflow: hidden; background: #f7ebe0; border-radius: 22px; box-shadow: 0 18px 45px #5a3a1f33; }
+#login header { text-align: center; padding: 26px 20px 40px; border-radius: 0 0 50% 50% / 0 0 22% 22%; }
+#login h1 { font-size: 46px; margin-top: 18px; text-transform: uppercase; }
+#login h1 span { font-family: "Great Vibes", cursive; text-transform: none; }
+.body { padding: 26px 58px; }
+.field { display: flex; align-items: center; gap: 10px; margin: 6px 0 18px; padding: 12px 16px; border: 1px solid #bfa18a; border-radius: 10px; }
+.field input { flex: 1; min-width: 0; border: 0; background: none; outline: 0; }
+.link { border: 0; background: none; padding: 0; text-decoration: underline; }
+.between { display: flex; justify-content: space-between; margin-bottom: 20px; }
+.big { width: 100%; padding: 13px; border: 0; border-radius: 30px; background: #2f1d12; color: #f8efe7; font-size: 21px; }
+.note { text-align: center; font-size: 15px; }
+
+#panel { display: grid; grid-template-columns: 220px minmax(0, 1fr); min-height: 100vh; }
+aside { display: flex; flex-direction: column; gap: 8px; padding: 26px 14px; }
+aside a, aside .link { display: block; padding: 11px 18px; border-radius: 10px; color: inherit; text-decoration: none; text-align: left; }
+aside a:hover, aside a:first-of-type { background: #c99c66; color: #2b1a10; }
+aside .logo { margin-bottom: 24px; }
+aside .help { margin-top: auto; text-align: center; border: 1px solid #7a5a3e; border-radius: 12px; padding: 14px; }
+.help a.gold, .help a.gold:first-of-type { color: #2b1a10; text-align: center; }
+main { padding: 22px; min-width: 0; }
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; margin-bottom: 20px; }
+.top h1 { font-size: 40px; }
+#search { padding: 10px 18px; width: 260px; border: 1px solid #e3cfbc; border-radius: 12px; background: none; }
+.stats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-bottom: 18px; }
+.box { background: #fdf5ee; border: 1px solid #ecd8c4; border-radius: 14px; padding: 18px; margin-bottom: 18px; min-width: 0; overflow-x: auto; }
+.stats .box { margin: 0; }
+.stats strong { display: block; font-size: 36px; font-weight: 500; }
+.cols { display: grid; grid-template-columns: 2fr 1fr; gap: 16px; }
+#chart { display: block; width: 100%; font-size: 13px; }
+table { width: 100%; border-collapse: collapse; font-size: 16px; }
+th, td { padding: 10px 8px; border-bottom: 1px solid #ecd8c4; text-align: left; white-space: nowrap; }
+td input { width: 100%; min-width: 80px; border: 1px solid #e3cfbc; border-radius: 6px; padding: 5px 8px; background: none; }
+.item { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid #ecd8c4; }
+.item img { width: 52px; height: 58px; object-fit: cover; border-radius: 10px; background: #ecd8c4; }
+.item div { flex: 1; }
+.item i { display: block; height: 6px; border-radius: 6px; background: #c99c66; }
+.tag { padding: 3px 12px; border-radius: 20px; font-size: 14px; background: #dcead6; color: #27632c; }
+.tag.low { background: #f6e2b8; color: #7a5200; }
+@media (max-width: 900px) {
+  #panel, .cols { grid-template-columns: 1fr; }
+  .stats { grid-template-columns: 1fr 1fr; }
+  aside { flex-direction: row; flex-wrap: wrap; justify-content: center; }
+  aside .logo { width: 100%; margin: 0; }
+  aside .help { display: none; }
+  .body { padding: 22px; }
+}
+.ico { width: 22px; height: 22px; flex: none; fill: none; stroke: #9b7a58; stroke-width: 1.5; }
+</style>
+</head>
+<body>
+
+<div id="gate" hidden>
+  <div class="logo"><b>W</b>Velora<small>Fragrances</small></div>
+  <form id="login">
+    <header class="dark">
+      <div class="logo"><b>W</b>Velora<small>Fragrances</small></div>
+      <h1 id="title">Admin <span>Login</span></h1>
+      <p>Please sign in to manage your store.</p>
+    </header>
+    <div class="body">
+      <label>Email Address<span class="field"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg><input id="who" type="email" placeholder="Enter your email" required></span></label>
+      <label>Password<span class="field"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10h14v11H5zM8 10V7a4 4 0 018 0v3M12 14v3"/></svg><input id="pass" type="password" placeholder="Enter your password" minlength="6" required><button type="button" class="link" id="eye">Show</button></span></label>
+      <div class="between"><label><input type="checkbox" id="remember"> Remember me</label><button type="button" class="link" id="forgot">Forgot Password?</button></div>
+      <button class="big">Login →</button>
+      <p class="note" id="error" role="status"></p>
+      <p class="note"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10h14v11H5zM8 10V7a4 4 0 018 0v3M12 14v3"/></svg><br>Protected Area<br>Secure access only for authorized administrators.</p>
+    </div>
+  </form>
+  <div>© 2026 Velora Fragrances. All rights reserved.</div>
+</div>
+
+<div id="panel" hidden>
+  <aside class="dark">
+    <div class="logo"><b>W</b>Velora<small>Fragrances</small></div>
+    <a href="#dash">Dashboard</a><a href="#products">Products</a><a href="#orders">Orders</a><a href="#customers">Customers</a><a href="index.html">View site</a>
+    <button class="link" id="logout">Logout</button>
+    <div class="help"><p>Need Help?</p><a class="gold" href="contact.html">Get Support</a></div>
+  </aside>
+  <main id="dash">
+    <div class="top">
+      <div><h1>Dashboard</h1>Welcome back, here’s what’s happening with your fragrance boutique today.</div>
+      <input id="search" type="search" placeholder="Search products, orders...">
+      <div><b id="name"></b><br>Administrator</div>
+    </div>
+    <div class="stats" id="stats"></div>
+    <div class="cols">
+      <section class="box"><h2>Sales Overview</h2>Revenue, last 7 months<svg id="chart" viewBox="0 0 600 240"></svg></section>
+      <section class="box"><h2>Top Products</h2><div id="best"></div></section>
+    </div>
+    <div class="cols">
+      <section class="box" id="orders"><h2>Recent Orders</h2><table id="recent"></table></section>
+      <section class="box"><h2>Product Inventory</h2><div id="stock"></div></section>
+    </div>
+    <section class="box" id="products"><h2>Manage Products</h2><table id="items"></table>
+      <p><button class="gold" id="add">Add product</button> <button class="gold" id="saveAll">Save changes</button> <span id="status"></span></p></section>
+    <section class="box" id="customers"><h2>Customer Accounts</h2><table id="users"></table></section>
+  </main>
+</div>
+
+<script src="store.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const inside = sessionStorage.getItem("velora_admin") === "yes" || localStorage.getItem("velora_admin") === "yes";
+$("panel").hidden = !inside;
+$("gate").hidden = inside;
+$("eye").onclick = () => { const hide = $("pass").type === "text"; $("pass").type = hide ? "password" : "text"; $("eye").textContent = hide ? "Show" : "Hide"; };
+$("forgot").onclick = () => $("error").textContent = "Ask the site developer to reset the admin login.";
+$("login").onsubmit = async e => {
+  e.preventDefault();
+  const bytes = await crypto.subtle.digest("SHA-256", new TextEncoder().encode($("pass").value));
+  const typed = [...new Uint8Array(bytes)].map(b => b.toString(16).padStart(2, "0")).join("");
+  if ($("who").value.trim().toLowerCase() !== "awenetessy20@gmail.com" || typed !== "b374b3cb520db7fe027888d8d86ce324b356dc44dc2a4760c20c6e86456d3d9c") return $("error").textContent = "Wrong email or password.";
+  ($("remember").checked ? localStorage : sessionStorage).setItem("velora_admin", "yes");
+  location.reload();
+};
+$("logout").onclick = () => { sessionStorage.removeItem("velora_admin"); localStorage.removeItem("velora_admin"); location.reload(); };
+
+if (inside) {
+  let list = products();
+  const orders = load("orders", []), users = load("users", []);
+  const when = o => new Date(o.date || o.created || o.time);
+  const total = o => o.items.reduce((t, s) => t + s.qty * s.price, 0);
+  const nameOf = id => (list.find(p => p.id === id) || {}).name || id;
+  const rows = (head, body) => "<tr>" + head.map(h => `<th>${h}</th>`).join("") + "</tr>" + (body.length ? body.map(r => "<tr>" + r.map(c => `<td>${c}</td>`).join("") + "</tr>").join("") : `<tr><td colspan="${head.length}">Nothing here yet.</td></tr>`);
+  $("name").textContent = "awenetessy20@gmail.com";
+
+  function summary() {
+    $("stats").innerHTML = [["Total Sales", money(orders.reduce((t, o) => t + total(o), 0))], ["Orders", orders.length], ["Products", list.length], ["Customers", users.length], ["People Logged In", users.filter(u => u.logins).length]]
+      .map(([label, value]) => `<div class="box">${label}<strong>${value}</strong></div>`).join("");
+    const sold = orders.flatMap(o => o.items);
+    const best = list.map(p => [p, sold.filter(s => s.id === p.id).reduce((t, s) => t + s.qty, 0)]).sort((a, b) => b[1] - a[1]).slice(0, 4);
+    const most = Math.max(1, ...best.map(b => b[1]));
+    $("best").innerHTML = best.map(([p, q]) => `<div class="item"><img src="${esc(p.img)}" alt=""><div>${esc(p.name)} · ${q} sold<i style="width:${q / most * 100}%"></i></div></div>`).join("");
+    $("stock").innerHTML = list.map(p => {
+      const n = Number(p.stock) || 0;
+      return `<div class="item"><img src="${esc(p.img)}" alt=""><div>${esc(p.name)}<br>${n} in stock</div><span class="tag${n < 6 ? " low" : ""}">${n === 0 ? "Out" : n < 6 ? "Low Stock" : "In Stock"}</span></div>`;
+    }).join("");
+  }
+
+  function chart() {
+    const now = new Date();
+    const months = [...Array(7)].map((_, i) => new Date(now.getFullYear(), now.getMonth() - 6 + i, 1));
+    const sums = months.map(m => orders.filter(o => when(o).getMonth() === m.getMonth() && when(o).getFullYear() === m.getFullYear()).reduce((t, o) => t + total(o), 0));
+    const max = Math.max(1, ...sums);
+    const pts = sums.map((v, i) => [40 + i * 87, 200 - v / max * 170]);
+    const line = pts.map(p => p.join(",")).join(" ");
+    $("chart").innerHTML = `<polygon points="40,200 ${line} 562,200" fill="#c99c6644"/><polyline points="${line}" fill="none" stroke="#b8894f" stroke-width="3"/>` +
+      pts.map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="4" fill="#b8894f"/><text x="${x}" y="222" text-anchor="middle">${months[i].toLocaleString("en", { month: "short" })}</text><text x="${x}" y="${y - 10}" text-anchor="middle">${sums[i] ? money(sums[i]) : ""}</text>`).join("");
+  }
+
+  function draw() {
+    $("items").innerHTML = rows(["Name", "Price ($)", "Image file", "Categories", "Stock", ""], list.map((p, i) =>
+      [...["name", "price", "img", "tags", "stock"].map(k => `<input data-i="${i}" data-k="${k}" value="${esc(p[k] ?? "")}">`), `<button class="link" data-del="${i}">Delete</button>`]));
+  }
+  $("items").oninput = e => { const { i, k } = e.target.dataset; list[i][k] = k === "price" || k === "stock" ? Number(e.target.value) || 0 : e.target.value; };
+  $("items").onclick = e => { if (e.target.dataset.del) { list.splice(e.target.dataset.del, 1); draw(); } };
+  $("add").onclick = () => { list.push({ id: "p" + Date.now(), name: "New product", price: 0, img: "new.jpg", tags: "her", stock: 0 }); draw(); };
+  $("saveAll").onclick = () => { save("products", list); summary(); $("status").textContent = "Saved."; };
+
+  $("recent").innerHTML = rows(["Customer", "Product", "Date", "Total"], orders.slice().reverse().slice(0, 6).map(o =>
+    [esc(o.name || o.email || o.user || "Guest"), esc(o.items.map(s => nameOf(s.id)).join(", ")), isNaN(when(o)) ? "-" : when(o).toLocaleDateString(), money(total(o))]));
+  $("users").innerHTML = rows(["Name", "Email", "Phone", "Joined", "Logins", "Last login"], users.map(u => [esc(u.name), esc(u.email), esc(u.phone || "-"), new Date(u.joined).toLocaleDateString(), u.logins || 0, u.lastLogin ? new Date(u.lastLogin).toLocaleString() : "-"]));
+  $("search").oninput = e => {
+    const q = e.target.value.toLowerCase();
+    document.querySelectorAll("#recent tr, #items tr, #stock .item").forEach((row, n) => {
+      const text = (row.textContent + [...row.querySelectorAll("input")].map(x => x.value).join(" ")).toLowerCase();
+      row.hidden = !row.querySelector("th") && !text.includes(q);
+    });
+  };
+  summary(); chart(); draw();
+}
+</script>
+</body>
+</html>

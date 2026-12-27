@@ -1,0 +1,115 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: "Cormorant Garamond", Georgia, serif; background: #f3e8df; color: #2b2118; }
+svg { fill: none; stroke: currentColor; stroke-width: 1.4; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+h2 { font-weight: 400; }
+
+/* Hero */
+.hero_wrapper { min-height: max(540px, 45vw); background: #dcc6b2 url("perfume.jpg") right center / cover no-repeat; }
+.header { display: flex; justify-content: space-between; align-items: center; padding: 20px 8%; }
+.logo { font-size: 32px; font-weight: 500; text-transform: uppercase; letter-spacing: 2px; text-align: center; line-height: 1; }
+.logo b { display: block; font-size: 1.3em; font-weight: 400; }
+.logo span { display: block; font-size: 10px; letter-spacing: 5px; margin-top: 5px; }
+.nav { display: flex; gap: 38px; }
+.nav a { color: inherit; text-decoration: none; padding-bottom: 4px; border-bottom: 1px solid transparent; }
+.nav a:hover, .nav a.active { border-color: currentColor; }
+.nav_icon { display: flex; gap: 20px; }
+.nav_icon button { position: relative; background: none; border: 0; }
+.nav_icon svg { width: 21px; height: 21px; }
+.nav_icon small { position: absolute; top: -7px; right: -8px; width: 15px; height: 15px; border-radius: 50%; background: #c99c66; color: #fff; font-size: 10px; line-height: 15px; }
+.hero_text { padding: 2vw 8% 50px; }
+.bold { text-transform: uppercase; letter-spacing: 3px; font-size: 13px; margin-bottom: 14px; }
+.bold::before { content: ""; display: block; width: 160px; height: 1px; background: #8a6d55; margin-bottom: 14px; }
+.hero_text h2 { font-size: clamp(44px, 5.5vw, 80px); line-height: 1.05; margin-bottom: 22px; }
+.hero_text h2 span { font-family: "Great Vibes", cursive; font-size: 1.1em; }
+.hero_desc { font-size: 19px; line-height: 1.4; margin-bottom: 26px; }
+.hero_btn { display: inline-block; background: #2b2118; color: #fff; padding: 13px 28px; border-radius: 30px; text-decoration: none; }
+
+/* Collection */
+.collection { padding: 24px 7% 36px; text-align: center; }
+.small_title { display: flex; justify-content: center; align-items: center; gap: 18px; text-transform: uppercase; letter-spacing: 3px; font-size: 12px; }
+.small_title::before, .small_title::after { content: ""; width: 120px; height: 1px; background: #8a6d55; }
+.collection h2, .reviews h2 { font-size: clamp(30px, 3.6vw, 46px); margin: 4px 0 20px; }
+.products { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6%; max-width: 1150px; margin: auto; }
+.product img { display: block; width: 100%; aspect-ratio: 0.93; object-fit: cover; border-radius: 999px 999px 0 0; background: #e3cdb9; margin-bottom: 10px; }
+.product h3 { font-size: 21px; font-weight: 500; }
+.product .price { font-size: 19px; font-weight: 500; margin: 6px 0 10px; }
+.product button { background: #e6d3c2; border: 0; border-radius: 30px; padding: 8px 22px; }
+.product button svg { width: 15px; height: 15px; vertical-align: -2px; }
+.product button:hover { background: #2b2118; color: #fff; }
+
+/* Story banner */
+.story { background: #3a2617 url("story.jpg") right center / cover no-repeat; color: #f3e8df; padding: 28px 8%; min-height: 21vw; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+.story h2 { font-size: clamp(32px, 3.8vw, 56px); line-height: 1.1; margin-bottom: 20px; }
+.story a { color: inherit; background: #ffffff26; padding: 10px 26px; border-radius: 30px; text-decoration: none; }
+
+/* Perks */
+.perks { display: grid; grid-template-columns: repeat(4, 1fr); padding: 18px 7%; }
+.perks div { display: flex; align-items: center; justify-content: center; gap: 12px; text-align: center; }
+.perks div + div { border-left: 1px solid #bda58f; }
+.perks svg { width: 30px; height: 30px; flex: none; }
+
+/* Reviews: one at a time */
+.reviews { text-align: center; padding: 18px 7% 22px; background: #ead9ca url("reviews-bg.jpg") center / cover no-repeat; }
+.slider { display: flex; align-items: center; justify-content: space-between; gap: 16px; max-width: 1000px; margin: auto; }
+.slider > button { width: 40px; height: 40px; flex: none; border: 0; border-radius: 50%; background: #fff9; }
+.review { display: flex; flex: 1; align-items: center; justify-content: center; gap: 40px; min-height: 130px; }
+.review[hidden] { display: none; }
+.review img { width: 130px; height: 130px; flex: none; border-radius: 50%; object-fit: cover; background: #d9c0aa; }
+.review blockquote { font-size: 19px; max-width: 380px; }
+.review blockquote p { font-style: italic; }
+.review cite { font-style: normal; }
+.stars { color: #e0a02c; margin: 8px 0 4px; letter-spacing: 3px; }
+
+/* Footer */
+footer { background: #2b1b12; color: #d9c0a3; padding: 22px 7% 16px; }
+.footer_top { display: flex; justify-content: space-between; align-items: center; gap: 30px; padding-bottom: 20px; border-bottom: 1px solid #6b5340; }
+footer form { flex: 1; max-width: 520px; padding-left: 36px; border-left: 1px solid #6b5340; }
+footer label { font-size: 20px; }
+footer form div { display: flex; gap: 8px; margin-top: 10px; }
+footer input { flex: 1; min-width: 0; background: none; border: 1px solid #8a6d55; border-radius: 30px; padding: 9px 16px; }
+footer form button { background: #c99c66; color: #2b1b12; border: 0; border-radius: 30px; padding: 9px 26px; }
+footer a { color: inherit; text-decoration: none; }
+footer a:hover { color: #fff; }
+.social { display: flex; gap: 20px; }
+.social svg { width: 24px; height: 24px; }
+.footer_bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-top: 14px; }
+.footer_bottom nav { display: flex; flex-wrap: wrap; margin-left: 26%; }
+.footer_bottom nav a { padding: 0 14px; }
+.footer_bottom nav a + a { border-left: 1px solid #6b5340; }
+.copy { font-size: 14px; }
+
+/* Mobile */
+@media (max-width: 768px) {
+  .nav { display: none; }
+  .logo { font-size: 24px; }
+  .hero_wrapper { background-image: linear-gradient(90deg, #f3e8dfee 35%, #f3e8df33), url("perfume.jpg"); background-position: 70% center; }
+  .small_title::before, .small_title::after { width: 40px; }
+  .products { grid-template-columns: repeat(2, 1fr); row-gap: 30px; }
+  .perks { grid-template-columns: 1fr 1fr; row-gap: 18px; }
+  .perks div { flex-direction: column; }
+  .perks div + div { border: 0; }
+  .slider { gap: 8px; }
+  .review { flex-direction: column; gap: 14px; }
+  .footer_top { flex-direction: column; text-align: center; }
+  footer form { width: 100%; flex: none; padding: 0; border: 0; }
+  .footer_bottom { justify-content: center; text-align: center; }
+  .footer_bottom nav { margin: 0; justify-content: center; }
+}
+
+/* Footer always sits at the very bottom */
+html { background: #2b1b12; }
+body { display: flex; flex-direction: column; min-height: 100vh; }
+body > footer { margin-top: auto; margin-bottom: 0; }
+
+/* Header stays on screen */
+.header.header { position: fixed; top: 0; left: 0; right: 0; z-index: 20; box-sizing: border-box; transition: background .3s, padding .3s; }
+.header.header.scrolled { background: #f5eae0f5; box-shadow: 0 4px 16px #2b1b1222; padding-top: 8px; padding-bottom: 8px; }
+
+/* No empty strip: picture sections share any spare height */
+body > .hero_wrapper, body > .story, body > .reviews,
+body > .shop_hero, body > .journal_hero, body > .about_hero,
+body > .contact_top, body > .auth, body > .page_hero { flex: 1 0 auto; }
+body > .reviews { display: flex; flex-direction: column; justify-content: center; }
+body > .reviews .slider { width: 100%; box-sizing: border-box; }
