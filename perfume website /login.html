@@ -34,10 +34,13 @@ body.auth_page { margin: 0; background: #f6e9dd; color: #2b1a10; font-family: "C
 .social_btn { padding: 18px 8px; border: 1px solid #d9c1a9; border-radius: 12px; background: none; font: inherit; font-size: 19px; color: inherit; cursor: pointer; }
 .auth_page footer form { display: none; }
 @media (max-width: 768px) {
-  .auth { grid-template-columns: 1fr; padding: 30px 4% 50px; }
+  .auth { grid-template-columns: minmax(0, 1fr); padding: 30px 4% 50px; }
   .auth_card { grid-column: 1; padding: 30px 20px; }
   .two { grid-template-columns: 1fr; }
 }
+.auth, .auth_card { min-width: 0; }
+.field { min-width: 0; padding-left: 12px; padding-right: 12px; }
+.between { gap: 8px; flex-wrap: wrap; }
 .auth_bg { background: #ecd9c6 url("login-bg.jpg") left center / cover no-repeat; }
 /* Fill the screen so no empty gap shows above the footer */
 body.auth_page { display: flex; flex-direction: column; min-height: 100vh; }

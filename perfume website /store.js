@@ -89,6 +89,66 @@ document.getElementById("sort")?.addEventListener("change", render);
 document.querySelector('[aria-label="Cart"]')?.insertAdjacentHTML("beforebegin", '<button type="button" aria-label="Wishlist"><svg viewBox="0 0 24 24"><path d="M12 21C-4 11 5-1 12 7c7-8 16 4 0 14z"/></svg><small>0</small></button>');
 render();
 
+// Keep the main navigation available on small screens on every storefront page.
+const mobileMenuStyles = document.createElement("style");
+mobileMenuStyles.textContent = `
+  .menu-toggle { display:none; width:42px; height:42px; border:1px solid #c99c66; border-radius:50%; background:#f8eee6; color:#2b2118; }
+  .menu-toggle svg { width:22px; height:22px; }
+  .mobile-menu { display:none; }
+  @media (max-width:768px) {
+    .header.header { flex-wrap:wrap; padding-left:4%; padding-right:4%; }
+    .menu-toggle { display:grid; place-items:center; order:2; margin-left:auto; flex:none; }
+    .nav_icon { order:3; gap:12px; margin-left:14px; }
+    .mobile-menu { position:absolute; top:100%; left:0; right:0; z-index:21; padding:10px 5% 16px; background:#f8eee6; box-shadow:0 8px 16px #2b1b1222; }
+    .mobile-menu.open { display:grid; }
+    .mobile-menu a { padding:12px 8px; color:inherit; font-size:18px; text-decoration:none; border-bottom:1px solid #e3d2c0; }
+    .mobile-menu a:last-child { border-bottom:0; }
+  }
+`;
+document.head.append(mobileMenuStyles);
+document.querySelectorAll(".header").forEach((head, index) => {
+  const nav = head.querySelector(".nav");
+  const icons = head.querySelector(".nav_icon");
+  if (!nav || !icons) return;
+
+  const menuId = `mobile-menu-${index}`;
+  const toggle = document.createElement("button");
+  toggle.type = "button";
+  toggle.className = "menu-toggle";
+  toggle.setAttribute("aria-label", "Open navigation menu");
+  toggle.setAttribute("aria-expanded", "false");
+  toggle.setAttribute("aria-controls", menuId);
+  toggle.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>';
+
+  const menu = document.createElement("div");
+  menu.className = "mobile-menu";
+  menu.id = menuId;
+  menu.setAttribute("aria-label", "Mobile navigation");
+  [...nav.querySelectorAll("a")].forEach(link => menu.append(link.cloneNode(true)));
+  head.insertBefore(toggle, icons);
+  head.append(menu);
+
+  const close = () => {
+    menu.classList.remove("open");
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.setAttribute("aria-label", "Open navigation menu");
+  };
+  toggle.addEventListener("click", () => {
+    const open = menu.classList.toggle("open");
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "Close navigation menu" : "Open navigation menu");
+  });
+  menu.addEventListener("click", e => {
+    if (e.target.closest("a")) close();
+  });
+  document.addEventListener("click", e => {
+    if (!head.contains(e.target)) close();
+  });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape") close();
+  });
+});
+
 // Fixed header: the spacer keeps the page layout the same
 const head = document.querySelector(".header");
 if (head) {

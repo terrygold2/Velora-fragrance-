@@ -20,6 +20,7 @@
       color: #2b1a10;
       font-family: "Cormorant Garamond", serif;
       font-size: 19px;
+      font-weight: 500;
     }
 
     button, input {
@@ -58,8 +59,13 @@
       align-items: center;
       min-height: 650px;
       background:
-        linear-gradient(to bottom, rgba(251,242,234,.96) 55%, rgba(251,242,234,.1)),
-        url("images/account-sidebar.jpg") center bottom / cover no-repeat;
+        linear-gradient(to bottom, rgba(251,242,234,.96) 45%, rgba(251,242,234,.45)),
+        url("roses.jpg") center bottom / cover no-repeat;
+    }
+
+    .avatar-wrap {
+      position: relative;
+      margin-top: 18px;
     }
 
     .avatar {
@@ -75,7 +81,7 @@
     }
 
     .side .avatar {
-      margin-top: 18px;
+      margin-top: 0;
     }
 
     .side h3 {
@@ -97,6 +103,25 @@
       font-size: 17px;
       cursor: pointer;
       margin-top: 8px;
+    }
+
+    .photo-edit-camera {
+      position: absolute;
+      right: 2px;
+      bottom: 4px;
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border: 2px solid #fbf2ea;
+      border-radius: 50%;
+      background: #b8894f;
+      color: #fff;
+    }
+
+    .photo-edit-camera svg {
+      width: 19px;
+      height: 19px;
     }
 
     .menu {
@@ -142,8 +167,12 @@
     .panel {
       padding: 28px 40px;
       background:
-        linear-gradient(90deg, rgba(251,242,234,.98) 0%, rgba(251,242,234,.96) 65%, rgba(251,242,234,.4) 100%),
-        url("images/account-perfume.jpg") right center / cover no-repeat;
+        linear-gradient(90deg, rgba(251,242,234,.98) 0%, rgba(251,242,234,.96) 65%, rgba(251,242,234,.38) 100%),
+        url("bottle.jpg") right center / cover no-repeat;
+      width: auto;
+      height: auto;
+      max-height: none;
+      margin: 0;
       min-width: 0;
     }
 
@@ -227,6 +256,7 @@
       width: 100%;
       box-sizing: border-box;
       height: 42px;
+      margin-bottom: 0;
       border: 1px solid #d9c9b8;
       border-radius: 10px;
       background: rgba(255,255,255,.5);
@@ -269,10 +299,25 @@
       position: absolute;
       right: 10px;
       bottom: 7px;
+      display: grid;
+      place-items: center;
       border: 0;
       background: none;
       cursor: pointer;
       font-size: 17px;
+    }
+
+    .panel .eye {
+      margin: 0;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: none;
+    }
+
+    .eye svg {
+      width: 21px;
+      height: 21px;
     }
 
     .actions {
@@ -293,6 +338,13 @@
       transition: .3s;
     }
 
+    .panel .save-btn {
+      margin: 0;
+      border-radius: 35px;
+      background: #301b0f;
+      padding: 12px 45px;
+    }
+
     .save-btn:hover {
       background: #65452d;
     }
@@ -303,6 +355,14 @@
       text-decoration: underline;
       font-size: 17px;
       cursor: pointer;
+    }
+
+    .panel .cancel {
+      margin: 0;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: none;
     }
 
     .status {
@@ -348,10 +408,6 @@
       .password-grid {
         grid-template-columns: 1fr;
       }
-
-      .member {
-        display: none;
-      }
     }
 
     @media(max-width: 650px) {
@@ -363,6 +419,15 @@
       .side {
         min-height: auto;
         padding-bottom: 10px;
+      }
+
+      .account-header {
+        padding-top: 12px;
+        padding-bottom: 12px;
+      }
+
+      .crumb {
+        padding-top: 12px;
       }
 
       .side .avatar {
@@ -384,7 +449,13 @@
       }
 
       .welcome {
+        flex-wrap: wrap;
         gap: 12px;
+      }
+
+      .member {
+        margin: 0;
+        white-space: normal;
       }
 
       .welcome .avatar {
@@ -417,7 +488,14 @@
 
 <body>
 
-  <!-- Keep your existing store header here -->
+  <header class="header account-header">
+    <h1 class="logo"><b>W</b>Velora <span>Fragrances</span></h1>
+    <nav class="nav"><a href="index.html">Home</a><a href="shop.html">Shop</a><a href="about.html">About</a><a href="journal.html">Journal</a><a href="contact.html">Contact</a></nav>
+    <div class="nav_icon">
+      <button type="button" aria-label="Account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3-7 8-7s8 3 8 7"/></svg></button>
+      <button type="button" aria-label="Cart"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6zM9 8V6a3 3 0 016 0v2"/></svg><small>0</small></button>
+    </div>
+  </header>
 
   <div class="crumb">
     <a href="index.html">Home</a> &nbsp; / &nbsp; My Account
@@ -427,7 +505,12 @@
 
     <aside class="side">
 
-      <div class="avatar" id="sideavatar"></div>
+      <div class="avatar-wrap">
+        <div class="avatar" id="sideavatar"></div>
+        <button type="button" class="photo-edit-camera" id="editphoto-camera" aria-label="Change profile photo">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/></svg>
+        </button>
+      </div>
 
       <h3 class="fullname"></h3>
       <span id="sideemail"></span>
@@ -529,19 +612,19 @@
             <div class="field password-field">
               <label for="pw">Current Password</label>
               <input id="pw" type="password" autocomplete="current-password">
-              <button type="button" class="eye" data-for="pw">◉</button>
+              <button type="button" class="eye" data-for="pw" aria-label="Show password"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
             </div>
 
             <div class="field password-field">
               <label for="newpass">New Password</label>
               <input id="newpass" type="password" autocomplete="new-password">
-              <button type="button" class="eye" data-for="newpass">◉</button>
+              <button type="button" class="eye" data-for="newpass" aria-label="Show password"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
             </div>
 
             <div class="field password-field">
               <label for="confirmpass">Confirm New Password</label>
               <input id="confirmpass" type="password" autocomplete="new-password">
-              <button type="button" class="eye" data-for="confirmpass">◉</button>
+              <button type="button" class="eye" data-for="confirmpass" aria-label="Show password"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
             </div>
 
           </div>
@@ -596,8 +679,6 @@
 
     </section>
   </main>
-
-  <!-- Keep your existing store footer here -->
 
   <script src="store.js"></script>
   <script src="account.js"></script>

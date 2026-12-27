@@ -7,7 +7,7 @@
 <style>
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
-body { margin: 0; font-family: "Cormorant Garamond", serif; font-size: 18px; background: #fbf2ea; color: #2b1a10; }
+body { margin: 0; font-family: "Cormorant Garamond", serif; font-size: 18px; font-weight: 500; background: #fbf2ea; color: #2b1a10; }
 h1, h2 { font-weight: 500; margin: 0; }
 input, button { font: inherit; color: inherit; }
 button { cursor: pointer; }
@@ -52,6 +52,9 @@ th, td { padding: 10px 8px; border-bottom: 1px solid #ecd8c4; text-align: left; 
 td input { width: 100%; min-width: 80px; border: 1px solid #e3cfbc; border-radius: 6px; padding: 5px 8px; background: none; }
 .item { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid #ecd8c4; }
 .item img { width: 52px; height: 58px; object-fit: cover; border-radius: 10px; background: #ecd8c4; }
+.image-editor { display: flex; align-items: center; gap: 10px; min-width: 230px; }
+.image-editor img { width: 58px; height: 64px; flex: none; }
+.image-editor input { min-width: 150px; }
 .item div { flex: 1; }
 .item i { display: block; height: 6px; border-radius: 6px; background: #c99c66; }
 .tag { padding: 3px 12px; border-radius: 20px; font-size: 14px; background: #dcead6; color: #27632c; }
@@ -169,13 +172,68 @@ if (inside) {
   }
 
   function draw() {
-    $("items").innerHTML = rows(["Name", "Price ($)", "Image file", "Categories", "Stock", ""], list.map((p, i) =>
-      [...["name", "price", "img", "tags", "stock"].map(k => `<input data-i="${i}" data-k="${k}" value="${esc(p[k] ?? "")}">`), `<button class="link" data-del="${i}">Delete</button>`]));
+    const head = ["Name", "Price ($)", "Product image", "Categories", "Stock", ""];
+    const body = list.map((p, i) => `<tr>
+      <td><input data-i="${i}" data-k="name" value="${esc(p.name ?? "")}"></td>
+      <td><input data-i="${i}" data-k="price" type="number" min="0" step="0.01" value="${esc(p.price ?? "")}"></td>
+      <td><div class="image-editor"><img src="${esc(p.img || "")}" alt="${esc(p.name || "Product")} preview"><input data-i="${i}" data-k="img" type="file" accept="image/*" aria-label="Choose image for ${esc(p.name || "product")}"></div></td>
+      <td><input data-i="${i}" data-k="tags" value="${esc(p.tags ?? "")}"></td>
+      <td><input data-i="${i}" data-k="stock" type="number" min="0" step="1" value="${esc(p.stock ?? "")}"></td>
+      <td><button class="link" data-del="${i}">Delete</button></td>
+    </tr>`).join("");
+    $("items").innerHTML = rows(head, []) + body;
   }
-  $("items").oninput = e => { const { i, k } = e.target.dataset; list[i][k] = k === "price" || k === "stock" ? Number(e.target.value) || 0 : e.target.value; };
+  $("items").oninput = e => {
+    const { i, k } = e.target.dataset;
+    if (!k || k === "img") return;
+    list[i][k] = k === "price" || k === "stock" ? Number(e.target.value) || 0 : e.target.value;
+  };
+  async function readProductImage(file) {
+    if (!file.type.startsWith("image/")) throw new Error("Please select an image file.");
+    if (file.size > 8 * 1024 * 1024) throw new Error("Choose an image smaller than 8 MB.");
+    const source = await new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => typeof reader.result === "string" ? resolve(reader.result) : reject(new Error("Could not read the selected image."));
+      reader.onerror = () => reject(new Error("Could not read the selected image."));
+      reader.readAsDataURL(file);
+    });
+    const image = new Image();
+    await new Promise((resolve, reject) => {
+      image.onload = resolve;
+      image.onerror = () => reject(new Error("The selected file is not a usable image."));
+      image.src = source;
+    });
+    const scale = Math.min(1, 1200 / Math.max(image.naturalWidth, image.naturalHeight));
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
+    canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
+    const context = canvas.getContext("2d");
+    if (!context) throw new Error("Image preview is unavailable in this browser.");
+    context.drawImage(image, 0, 0, canvas.width, canvas.height);
+    return canvas.toDataURL("image/jpeg", 0.85);
+  }
+  $("items").onchange = async e => {
+    const input = e.target;
+    if (input.dataset.k !== "img" || !input.files?.[0]) return;
+    try {
+      list[Number(input.dataset.i)].img = await readProductImage(input.files[0]);
+      $("status").textContent = "Image selected. Save changes to publish it.";
+      draw();
+    } catch (error) {
+      $("status").textContent = error instanceof Error ? error.message : "Could not load this image.";
+    }
+  };
   $("items").onclick = e => { if (e.target.dataset.del) { list.splice(e.target.dataset.del, 1); draw(); } };
-  $("add").onclick = () => { list.push({ id: "p" + Date.now(), name: "New product", price: 0, img: "new.jpg", tags: "her", stock: 0 }); draw(); };
-  $("saveAll").onclick = () => { save("products", list); summary(); $("status").textContent = "Saved."; };
+  $("add").onclick = () => { list.push({ id: "p" + Date.now(), name: "New product", price: 0, img: "bottle.jpg", tags: "her", stock: 0 }); draw(); };
+  $("saveAll").onclick = () => {
+    try {
+      save("products", list);
+      summary();
+      $("status").textContent = "Saved.";
+    } catch (error) {
+      $("status").textContent = error instanceof Error ? `Could not save products: ${error.message}` : "Could not save products.";
+    }
+  };
 
   $("recent").innerHTML = rows(["Customer", "Product", "Date", "Total"], orders.slice().reverse().slice(0, 6).map(o =>
     [esc(o.name || o.email || o.user || "Guest"), esc(o.items.map(s => nameOf(s.id)).join(", ")), isNaN(when(o)) ? "-" : when(o).toLocaleDateString(), money(total(o))]));
