@@ -15,8 +15,9 @@
   const users = () => loadData("users", []);
 
   const myEmail = () =>
-    sessionStorage.getItem("velora_me") ||
-    localStorage.getItem("velora_me");
+    sessionStorage.getItem("velora_session") ||
+    localStorage.getItem("velora_session") ||
+    loadData("session", null);
 
   let user = null;
 
@@ -32,8 +33,8 @@
   };
 
   const logout = () => {
-    sessionStorage.removeItem("velora_me");
-    localStorage.removeItem("velora_me");
+    sessionStorage.removeItem("velora_session");
+    localStorage.removeItem("velora_session");
     location.href = "login.html";
   };
 
@@ -166,6 +167,10 @@
 
         input.type =
           input.type === "password" ? "text" : "password";
+        button.setAttribute(
+          "aria-label",
+          input.type === "password" ? "Show password" : "Hide password"
+        );
       });
     });
 
@@ -201,12 +206,12 @@
           return;
         }
 
-        if (await hashPassword(current) !== user.pass) {
+        if (await hashPassword(current) !== user.password) {
           status.textContent = "Your current password is incorrect.";
           return;
         }
 
-        changes.pass = await hashPassword(next);
+        changes.password = await hashPassword(next);
       }
 
       updateUser(changes);
@@ -236,6 +241,9 @@
     $("#editphoto").addEventListener("click", () => {
       $("#photo").click();
     });
+    $("#editphoto-camera")?.addEventListener("click", () => {
+      $("#photo").click();
+    });
 
     $("#photo").addEventListener("change", e => {
       const file = e.target.files[0];
@@ -256,6 +264,7 @@
 
       reader.onload = event => {
         const img = new Image();
+        img.onerror = () => alert("Could not load the selected image.");
 
         img.onload = () => {
           const canvas = document.createElement("canvas");
@@ -338,7 +347,7 @@
     }
 
     // Wishlist count
-    const wishlist = loadData("wishlist", []);
+    const wishlist = loadData("wish", []);
 
     $("#wishcount").textContent = wishlist.length;
 

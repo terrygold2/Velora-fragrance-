@@ -1,9 +1,9 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
-body { font-family: "Cormorant Garamond", Georgia, serif; background: #f3e8df; color: #2b2118; }
+body { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 500; background: #f3e8df; color: #2b2118; }
 svg { fill: none; stroke: currentColor; stroke-width: 1.4; }
 button, input { font: inherit; color: inherit; }
 button { cursor: pointer; }
-h2 { font-weight: 400; }
+h2 { font-weight: 500; }
 
 /* Hero */
 .hero_wrapper { min-height: max(540px, 45vw); background: #dcc6b2 url("perfume.jpg") right center / cover no-repeat; }
@@ -18,6 +18,9 @@ h2 { font-weight: 400; }
 .nav_icon button { position: relative; background: none; border: 0; }
 .nav_icon svg { width: 21px; height: 21px; }
 .nav_icon small { position: absolute; top: -7px; right: -8px; width: 15px; height: 15px; border-radius: 50%; background: #c99c66; color: #fff; font-size: 10px; line-height: 15px; }
+.menu-toggle { display: none; width: 42px; height: 42px; border: 1px solid #c99c66; border-radius: 50%; background: #f8eee6; color: #2b2118; }
+.menu-toggle svg { width: 22px; height: 22px; }
+.mobile-menu { display: none; }
 .hero_text { padding: 2vw 8% 50px; }
 .bold { text-transform: uppercase; letter-spacing: 3px; font-size: 13px; margin-bottom: 14px; }
 .bold::before { content: ""; display: block; width: 160px; height: 1px; background: #8a6d55; margin-bottom: 14px; }
@@ -83,6 +86,13 @@ footer a:hover { color: #fff; }
 /* Mobile */
 @media (max-width: 768px) {
   .nav { display: none; }
+  .header.header { flex-wrap: wrap; padding-left: 4%; padding-right: 4%; }
+  .menu-toggle { display: grid; place-items: center; order: 2; margin-left: auto; flex: none; }
+  .nav_icon { order: 3; gap: 12px; margin-left: 14px; }
+  .mobile-menu { position: absolute; top: 100%; left: 0; right: 0; z-index: 21; padding: 10px 5% 16px; background: #f8eee6; box-shadow: 0 8px 16px #2b1b1222; }
+  .mobile-menu.open { display: grid; }
+  .mobile-menu a { padding: 12px 8px; color: inherit; font-size: 18px; text-decoration: none; border-bottom: 1px solid #e3d2c0; }
+  .mobile-menu a:last-child { border-bottom: 0; }
   .logo { font-size: 24px; }
   .hero_wrapper { background-image: linear-gradient(90deg, #f3e8dfee 35%, #f3e8df33), url("perfume.jpg"); background-position: 70% center; }
   .small_title::before, .small_title::after { width: 40px; }
